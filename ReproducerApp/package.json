@@ -11,9 +11,10 @@
     "test": "jest"
   },
   "dependencies": {
+    "@react-native/new-app-screen": "0.89.0",
+    "@react-navigation/native": "8.0.0-alpha.51",
     "react": "19.3.0",
     "react-native": "0.89.0",
-    "@react-native/new-app-screen": "0.89.0",
     "react-native-safe-area-context": "^5.5.2"
   },
   "devDependencies": {
@@ -24,6 +25,7 @@
     "@react-native/babel-preset": "0.89.0",
     "@react-native/community-cli-plugin": "0.89.0",
     "@react-native/eslint-config": "0.89.0",
+    "@react-native/gradle-plugin": "0.89.0",
     "@react-native/jest-preset": "0.89.0",
     "@react-native/metro-config": "0.89.0",
     "@react-native/typescript-config": "0.89.0",
