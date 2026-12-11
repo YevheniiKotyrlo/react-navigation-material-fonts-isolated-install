@@ -8,6 +8,10 @@ set -u
 
 gradle_minutes="${GRADLE_MINUTES:-20}"
 
+native_path() {
+  if command -v cygpath > /dev/null; then cygpath -m "$1"; else printf '%s\n' "$1"; fi
+}
+
 fail_step() {
   echo "step failed: $1"
   exit 2
@@ -53,6 +57,10 @@ echo "${beside}"
 configure "${isolated_log}"
 isolated=$?
 failure="$(grep -E "Build file .*build.gradle' line|What went wrong|Could not create task|finished with non-zero exit value|Cannot find module" "${isolated_log}")"
+# Paths print relative to the reproducer's folder, in either separator.
+here_native="$(native_path "${here}")" || fail_step "naming the reproducer's folder"
+failure="${failure//"${here_native}/"/}"
+failure="${failure//"${here_native//\//\\}\\"/}"
 [[ -z "${failure}" ]] || awk '!seen[$0]++ && shown++ < 8' <<< "${failure}"
 tail -n 2 "${isolated_log}"
 
